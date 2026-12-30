@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- index.html - the structure of the page: what is on the screen.
+     How it looks is in style.css, and what it does is in game.js.
+     The page is a SPA (Single Page Application): one HTML file with three "screens"
+     (start, game, replay). game.js shows one of them at a time, without reloading. -->
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkers vs. Computer</title>
+    <link rel="icon" href="data:," />   <!-- no icon file, so the browser does not look for one -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Checkers <span>vs. Computer</span></h1>
+    </header>
+
+    <!-- Error messages from the server appear here. Hidden while there are none. -->
+    <p id="error" role="alert" hidden></p>
+
+    <!-- ========== Screen 1: start ========== -->
+    <main id="startScreen">
+        <form id="startForm">
+            <label for="playerName">Your name</label>
+            <input id="playerName" maxlength="30" autocomplete="off" required />
+
+            <fieldset>
+                <legend>Difficulty</legend>
+                <!-- game.js fills this in from the DifficultyLevels table -->
+                <div id="difficultyList"></div>
+            </fieldset>
+
+            <div class="buttons">
+                <button type="submit" class="primary">Start game</button>
+                <button type="button" id="myGamesButton">My games</button>
+            </div>
+        </form>
+
+        <section id="myGames" hidden>
+            <h2>My games</h2>
+            <p id="noGames">No games saved under this name yet.</p>
+            <table id="gamesTable">
+                <thead>
+                    <tr><th>Started</th><th>Level</th><th>Moves</th><th>Result</th><th></th></tr>
+                </thead>
+                <tbody id="gamesBody"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- ========== Screen 2: the game ========== -->
+    <main id="gameScreen" class="with-board" hidden>
+        <!-- game.js creates the 64 squares inside this div -->
+        <div id="gameBoard" class="board"></div>
+
+        <aside>
+            <h2 id="gameTitle"></h2>
+            <p id="status" role="status"></p>
+            <p class="counts">
+                <span class="dot player"></span> You: <b id="playerCount"></b>
+                <span class="dot computer"></span> Computer: <b id="computerCount"></b>
+            </p>
+            <p class="legend"><span class="swatch"></span> The computer's last move</p>
+
+            <div class="buttons">
+                <button type="button" id="replayButton" class="primary">Watch replay</button>
+                <button type="button" id="resignButton">Give up</button>
+                <button type="button" id="leaveButton">Back to start</button>
+            </div>
+        </aside>
+    </main>
+
+    <!-- ========== Screen 3: step-by-step replay ========== -->
+    <main id="replayScreen" class="with-board" hidden>
+        <div id="replayBoard" class="board"></div>
+
+        <aside>
+            <h2>Replay</h2>
+            <p id="replayText" role="status"></p>
+            <p class="legend"><span class="swatch"></span> Computer's move</p>
+            <p class="legend"><span class="swatch player-swatch"></span> Your move</p>
+
+            <div class="buttons replay-buttons">
+                <button type="button" id="firstButton">First</button>
+                <button type="button" id="previousButton">Previous</button>
+                <button type="button" id="nextButton" class="primary">Next</button>
+                <button type="button" id="lastButton">Last</button>
+            </div>
+            <div class="buttons">
+                <button type="button" id="playButton">Play automatically</button>
+                <button type="button" id="leaveReplayButton">Back to start</button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="game.js"></script>
+</body>
+</html>
